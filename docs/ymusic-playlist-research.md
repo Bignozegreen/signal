@@ -70,6 +70,29 @@ to be decided or confirmed is marked ❓.
 **Opening links:** tapping a youtube.com or youtu.be link (a video or a playlist)
 opens it in YMusic, with no sign-in needed.
 
+**Which links YMusic understands** (`engine-js/src/logic/yt/links.ts`, `resolveLink`):
+
+| Link | What YMusic does |
+|---|---|
+| `youtube.com/watch?v=ID&list=LIST` | Plays the video, then continues with the link's playlist ✅ |
+| `youtube.com/playlist?list=LIST` | Opens the playlist page ✅ |
+| `youtube.com/results?search_query=…` | Opens a search ✅ |
+| `youtube.com/watch_videos?video_ids=a,b,c` | ❌ **Not recognised.** The path is `watch_videos`, so `resolveLink` returns "none" |
+
+What this means for option B (the no-login link):
+- The raw `watch_videos` link **won't open in YMusic as it is**.
+- YouTube redirects that link to `watch?v=<first>&list=TL…` (a temporary list), which
+  YMusic *does* understand. The tool would have to follow the redirect on the server
+  and give you the final link.
+- ❓ Not yet tested on a real phone: youtube.com is blocked from this research
+  environment.
+
+Most reliable option:
+- The tool creates an **unlisted** playlist on your YouTube account using the
+  official API. That needs the one-time Google setup, but **not** a YMusic sign-in.
+- You tap the `youtube.com/playlist?list=PL…` link and YMusic opens it as a
+  playlist. The code confirms this works.
+
 ### 1.2 Getting songs onto YouTube: three options
 
 | | A. Official YouTube API | B. No-login link | C. Unofficial YouTube Music search |
