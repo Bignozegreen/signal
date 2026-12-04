@@ -37,6 +37,39 @@ to be decided or confirmed is marked ❓.
 - It supports voice commands with Gemini or Google Assistant ("play Eminem on
   YMusic").
 
+#### Checked in YMusic's source code (Dec 2026)
+
+**YouTube sign-in is optional.**
+- The app has a "Sign in with YouTube" screen. Signing in enables your home feed,
+  subscriptions, "Create or subscribe to playlists" and history.
+- Settings → Link devices only works when the phone is already signed in.
+- When you're signed in you can "Save queue as YouTube playlist" and use your
+  YouTube playlists, with Public, Unlisted or Private settings.
+- The user creates playlists inside YMusic and isn't signed in, so these are
+  **local playlists**.
+
+**Local playlists only hold songs that are on the phone.**
+- Each playlist item is stored as a "code": the YouTube video ID for a downloaded
+  video, or the file's size and length for local music.
+- Items are shown only if the matching file is in YMusic's Library. In the code,
+  `playlistItemDetails` drops any codes it can't find.
+- So a local playlist **can't contain songs that haven't been downloaded**.
+
+**Backup and restore format** (Playlists → Back up / Restore):
+- A JSON file named `YMusic-playlists-<date>.json`, laid out like this:
+  ```json
+  { "format": "ymusic.playlists", "version": 1, "exportedAt": 0, "app": "4.0.27",
+    "playlists": [ { "name": "Gym", "createdAt": 0,
+      "items": [ { "code": "<youtubeVideoId>", "addedAt": 0, "title": "...", "artist": "..." } ] } ] }
+  ```
+- Restoring offers "Merge" (adds songs to playlists with the same name) or "Replace".
+- **Our tool could generate this file**, but only songs already downloaded in
+  YMusic would show up.
+  - Useful for: "make a Gym playlist out of the songs I've already downloaded".
+
+**Opening links:** tapping a youtube.com or youtu.be link (a video or a playlist)
+opens it in YMusic, with no sign-in needed.
+
 ### 1.2 Getting songs onto YouTube: three options
 
 | | A. Official YouTube API | B. No-login link | C. Unofficial YouTube Music search |
